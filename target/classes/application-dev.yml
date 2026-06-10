@@ -1,0 +1,92 @@
+server:
+  port: 8001
+
+spring:
+  application:
+    name: my-agent
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://192.168.3.166:3306/back?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: dzy
+    password: Dzy202503
+    type: com.alibaba.druid.pool.DruidDataSource
+  ai:
+    dashscope:
+      # 需要替换为你自己的 key
+      api-key: sk-3a0bf374fe064fb0b802d8f8b8f3673e
+      chat:
+        options:
+          model: deepseek-v4-flash
+    openai:
+      api-key: 3703d835-073e-4f56-b0f8-ed74679bfe56 # 火山方舟 API Key
+      base-url: https://ark.cn-beijing.volces.com/api/v3 # 豆包兼容地址
+      chat:
+        completions-path: /chat/completions  # 必须，豆包接口路径
+        options:
+          model: ep-m-20250828144823-hx48l  # 你的推理接入点 ID（Endpoint）
+          temperature: 0.7
+          max-tokens: 2048
+    mcp:
+      client:
+        request-timeout: 30s
+        type: SYNC  # 可选值：SYNC, ASYNC 表示 同步调用或者异步调用 默认 是 SYNC
+#        sse:
+#          connections:
+#            server1:
+#              url: http://localhost:8127
+        stdio:
+          servers-configuration: classpath:mcp-server.json
+
+
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    deserialization:
+      read-date-timestamps-as-nanoseconds: false
+    time-zone: GMT+8
+
+
+# springdoc-openapi config
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  group-configs:
+    - group: 'default'
+      paths-to-match: '/**'
+      packages-to-scan: com.yupi.yuaiagent.controller
+# knife4j config
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+# searchAPI
+search-api:
+  # 需要替换为你自己的 key
+  api-key: 你的 API Key
+
+# 修改日志级别，查看 Spring AI 更多调用细节
+logging:
+  level:
+    org.springframework.ai: DEBUG
+
+
+#mybatis-plus配置控制台打印完整带参数SQL语句
+mybatis-plus:
+  global-config:
+    db-config:
+      db-type: mysql  # 可选值：mysql, postgresql, oracle, etc.
+      id-type: auto
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  mapper-locations: classpath:com/zephyr/**/mapper/*Mapper.xml
+  # 搜索指定包别名
+  type-aliases-package: com.zephyr.**.domain
+

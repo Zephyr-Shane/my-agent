@@ -17,6 +17,27 @@ spring:
       chat:
         options:
           model: deepseek-v4-flash
+    openai:
+      api-key: 3703d835-073e-4f56-b0f8-ed74679bfe56 # 火山方舟 API Key
+      base-url: https://ark.cn-beijing.volces.com/api/v3 # 豆包兼容地址
+      chat:
+        completions-path: /chat/completions  # 必须，豆包接口路径
+        options:
+          model: ep-m-20250828144823-hx48l  # 你的推理接入点 ID（Endpoint）
+          temperature: 0.7
+          max-tokens: 2048
+    mcp:
+      client:
+        request-timeout: 30s
+        type: SYNC  # 可选值：SYNC, ASYNC 表示 同步调用或者异步调用 默认 是 SYNC
+#        sse:
+#          connections:
+#            server1:
+#              url: http://localhost:8127
+        stdio:
+          servers-configuration: classpath:mcp-server.json
+
+
   servlet:
     multipart:
       max-file-size: 50MB
