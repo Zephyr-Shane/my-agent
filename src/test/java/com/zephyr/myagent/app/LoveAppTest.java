@@ -31,4 +31,19 @@ class LoveAppTest {
         Assertions.assertNotNull(answer);
 
     }
+
+    @Test
+    void doChatWithMcp() {
+        String chatId = UUID.randomUUID().toString();
+
+        // 第一轮
+        String message = "我想让另一半更爱我";
+        String answer = loveApp.doChatWithMcp(message, chatId);
+        Assertions.assertNotNull(answer);
+        // 第二轮
+        message = "她喜欢猫咪，给我搜索一些猫咪的图片，我要给他看";
+        answer = loveApp.doChat(message, chatId);
+        Assertions.assertNotNull(answer);
+
+    }
 }
